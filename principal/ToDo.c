@@ -22,7 +22,10 @@ void menu(tarefa *listaTarefas, int *numeroTarefas){
         switch (opcao)
         {
         case 1:
-            scanf(" %s  %s", novaTarefa.diaDaSemana, novaTarefa.nomeDaTarefa);
+            printf("Qual dia da semana sera essa tarefa?\n");
+            scanf(" %s", novaTarefa.diaDaSemana);
+            printf("Qual e a tarefa?\n");
+            scanf(" %s", novaTarefa.nomeDaTarefa);
             listaTarefas = adicionarTarefa(listaTarefas, numeroTarefas, novaTarefa);
             break;
         
@@ -31,11 +34,13 @@ void menu(tarefa *listaTarefas, int *numeroTarefas){
             break;
 
         case 3:
+            printf("Digite o nome da tarefa que quer deletar:\n");
             scanf("%s", tarefaPraRemover.nomeDaTarefa);
             listaTarefas = deletaTarefa(listaTarefas, numeroTarefas,tarefaPraRemover);
             break;
 
         case 4:
+            printf("Deseja saber as tarefas de qual dia?\n");
             scanf(" %s", diaDaSemana);
             exibeTarefasDoDia(listaTarefas, *numeroTarefas, diaDaSemana);
             break;
@@ -44,6 +49,8 @@ void menu(tarefa *listaTarefas, int *numeroTarefas){
             controle = 1;
             break;
         }
+
+        printf("Escolha outra funcao\n");
     }
 }
 
@@ -60,11 +67,45 @@ tarefa *adicionarTarefa(tarefa *listaTarefas, int *n, tarefa novaTarefa){
     return listaTarefas;
 }
 
+//Essa funcao da pra melhorar com o uso de um laco alinhado
 void exibeTarefaSemana(tarefa *listaTarefas, int n){
-    
-    printf("\nAs tarefas para essa semana sao:\n");
-    for(int i = 0; i < n; i++){
-        printf("\n%s\n", listaTarefas[i].nomeDaTarefa);
+    printf("\nAs tarefas da semana são:\n");
+    printf("Segunda:\n");
+    for(int i = 0; i < n;i++){
+        if(strcmp(listaTarefas[i].diaDaSemana, "Segunda")==0){
+            printf("%s\n", listaTarefas[i].nomeDaTarefa);
+        }
+    }
+    printf("\nTerca:\n");
+    for(int i = 0; i < n;i++){
+        if(strcmp(listaTarefas[i].diaDaSemana, "Terca")==0){
+            printf("%s\n", listaTarefas[i].nomeDaTarefa);
+        }
+    }printf("\nQuarta:\n");
+    for(int i = 0; i < n;i++){
+        if(strcmp(listaTarefas[i].diaDaSemana, "Quarta")==0){
+            printf("%s\n", listaTarefas[i].nomeDaTarefa);
+        }
+    }printf("\nQuinta:\n");
+    for(int i = 0; i < n;i++){
+        if(strcmp(listaTarefas[i].diaDaSemana, "Quinta")==0){
+            printf("%s\n", listaTarefas[i].nomeDaTarefa);
+        }
+    }printf("\nSexta:\n");
+    for(int i = 0; i < n;i++){
+        if(strcmp(listaTarefas[i].diaDaSemana, "Sexta")==0){
+            printf("%s\n", listaTarefas[i].nomeDaTarefa);
+        }
+    }printf("\nSabado:\n");
+    for(int i = 0; i < n;i++){
+        if(strcmp(listaTarefas[i].diaDaSemana, "Sabado")==0){
+            printf("%s\n", listaTarefas[i].nomeDaTarefa);
+        }
+    }printf("\nDomingo:\n");
+    for(int i = 0; i < n;i++){
+        if(strcmp(listaTarefas[i].diaDaSemana, "Domingo")==0){
+            printf("%s\n", listaTarefas[i].nomeDaTarefa);
+        }
     }
 }
 
